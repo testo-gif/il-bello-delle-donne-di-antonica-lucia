@@ -9,15 +9,15 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7}
+:root{--purple:#c084fc;--dark:#1a1a1a;--light:#faf9f7;--call-green:#1a5c2a;--wa-green:#25D366}
 body{font-family:'Inter',sans-serif;background:var(--light);color:var(--dark)}
 h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
 #buy-banner{position:fixed;top:0;left:0;width:100%;background:#000;color:#fff;z-index:9999;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #buy-banner p{font-size:14px}
-#buy-banner a{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
+#buy-banner a.stripe{background:#ff4d00;color:#fff;text-decoration:none;padding:8px 18px;border-radius:4px;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
 @media(max-width:600px){#buy-banner .dt{display:none}}
 @media(min-width:601px){#buy-banner .mob{display:none}}
-.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-sF4WLJ-KDkDm-T9sSmgakPIfLpUXzJBT11Lkqg-Wv9Z4bUyzoexew-AIf9HZbFV055umX1YBKc2PhgBMXdsbk1qpSnFkkNYjPUTnynaITq9IfqgvOKMdbcA9rlSxTydlRolTVU4Z9_OkMUhGTMoK1nCsZ81b3osD_uX_3jqO7KSqhFhjFZnPIk_QVQUN1cw9Xex6jJempyyhS3Qn_CSj80T1LATosYwSkNYNxcwX6XsMOb92TXHTjdSv17D8AAxcVx6-asJhgeSjlDP8KJeJWV_1i2aexjE4gp5CnECp8ArQDq1WkJNVmo347I6JtVjwaK_YpvSwWu9_ACUFgYDBbOMJB-p60kzrl1QmNQ5dW1lih20rCe_aM_9FofZSDGzyE9aj4pkUdXJ3_b1IBctcv7djQL7lYEG7ekdBvtjdpvBw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
+.hero{height:100vh;background:url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1920&photoreference=Ab43m-v5pOn48PUQl-C1akBVHfAITkf6VBh3QH6qGRYVoa4d3GFrDaGSZnLdjI4XuNNmhLVL8itrlnv_6cdLvEUuS1TkMzXY-jan-jZYIL4RSGH0x_U7D4gmf7knhZznuShuPSVKLCWuwnEoFNFgCI5hmssdF7yxsgvGZTRmTOInw6vMBhMlVM58Q9K8oxjlbMB6GHVVXsppDLBbqWjzP-kA2zFa3wZLz_8wOlDDwsdGDM9-RCoFsVbzDIyO-JPlSkrVfzyVYnC6HncVRfDzKcUsgkpRPM7AXF0klMMR0BP9hn36xBYpFy7I9XKriVq5xI2nj9qHemnmCNeYqENNV1OixMMcCDfSsA3qHnsKX0Zq1W5oqJVcw9DnZIbluzzexM5j0bJ4-F6bQcjYRDv4eWuTqt8678Ho47ESniqr8ZJdU2YtrA&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM') center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:44px}
 .hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.48)}
 .hero-c{position:relative;z-index:1;color:#fff;padding:0 20px}
 .hero-c h1{font-size:clamp(2.2rem,6vw,5rem);font-weight:300;letter-spacing:.04em}
@@ -49,14 +49,26 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond',serif}
 .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
 .gallery img{width:100%;height:200px;object-fit:cover}
-.testi{background:var(--purple);padding:72px 5%;color:#fff}
-.testi .sec-t{color:#fff}
-.testi .sec-s{color:rgba(255,255,255,.8)}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1000px;margin:0 auto}
-.tc{background:rgba(255,255,255,.12);padding:26px;border-radius:3px}
-.tc p{font-style:italic;line-height:1.7;margin-bottom:14px;font-family:'Cormorant Garamond',serif;font-size:1.05rem}
-.tc .name{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
-.tc .stars{color:#ffd700;margin-bottom:8px}
+.recensioni{background:var(--light);padding:72px 5%}
+.rec-inner{max-width:1100px;margin:0 auto}
+.rec-top{display:flex;align-items:flex-start;gap:40px;margin-bottom:40px;flex-wrap:wrap}
+.rec-score .big-num{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;line-height:1;color:var(--dark)}
+.rec-score .big-stars{font-size:1.4rem;color:#f59e0b;margin:4px 0}
+.rec-score .rec-count{font-size:.85rem;color:#666}
+.rec-divider{width:1px;background:#ddd;height:80px;margin:0 20px;align-self:center}
+.rec-title h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2}
+.rec-track{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:700px){.rec-track{grid-template-columns:1fr}}
+.rev-card{background:#fff;border:1px solid #e8e8e8;border-radius:8px;padding:24px;position:relative;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.rev-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rev-meta .rev-name{font-weight:600;font-size:.95rem}
+.rev-meta .rev-when{font-size:.8rem;color:#888;margin-top:2px}
+.rev-stars{font-size:1rem;color:#f59e0b;margin-bottom:10px}
+.rev-text{font-size:.9rem;line-height:1.65;color:#444;font-style:italic}
+.rev-g{position:absolute;bottom:16px;right:16px}
+.rec-nav{display:flex;gap:10px;margin-top:24px}
+.rec-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid #ccc;background:#fff;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.rec-nav button:hover{border-color:var(--purple)}
 .orari{background:#fff;padding:72px 5%}
 .orari table{width:100%;max-width:560px;border-collapse:collapse;margin:28px auto 0}
 .orari td{padding:13px 0;border-bottom:1px solid #eee;font-size:.92rem}
@@ -75,7 +87,12 @@ details p{color:#555;line-height:1.7;margin-top:12px;font-size:.92rem}
 .contatti a{color:var(--purple);text-decoration:none}
 footer{background:#111;color:#666;text-align:center;padding:22px;font-size:.78rem}
 footer a{color:#888;cursor:pointer}
-.wa{position:fixed;bottom:22px;right:22px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:8888}
+/* STICKY BUTTONS */
+.sticky-btn{position:fixed;bottom:22px;right:22px;width:auto;min-width:54px;height:54px;border-radius:28px;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;text-decoration:none;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:8888;color:#fff;transition:transform .2s}
+.sticky-btn:hover{transform:scale(1.05)}
+.sticky-btn span{white-space:nowrap}
+.sticky-call{background:var(--call-green)}
+.sticky-wa{background:var(--wa-green)}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99999;align-items:center;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#fff;padding:36px;max-width:580px;width:90%;max-height:80vh;overflow-y:auto;border-radius:3px}
@@ -88,14 +105,14 @@ footer a{color:#888;cursor:pointer}
 <div id="buy-banner">
   <p class="dt">Ti piace questo sito? Il tuo potrebbe essere identico — online in 5 giorni per €99</p>
   <p class="mob">Vuoi un sito così? €99</p>
-  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank">Inizia ora →</a>
+  <a href="https://buy.stripe.com/8x25kC7mo39M0bN1Mv1B601" target="_blank" class="stripe">Inizia ora →</a>
 </div>
 <section class="hero">
   <div class="hero-c">
     <h1>Il Bello Delle Donne Di Antonica Lucia</h1>
     <p>Str. Maggiore, 20 · Bologna</p>
     <div class="stars">★★★★½ 4.6 · 36 recensioni Google</div>
-    <a href="https://wa.me/39051273376" class="cta" target="_blank">Prenota su WhatsApp</a>
+    <a href="tel:+39 051 273376" class="cta">📞 Chiama ora</a>
   </div>
 </section>
 <div class="numeri">
@@ -119,9 +136,9 @@ footer a{color:#888;cursor:pointer}
 <section class="about">
   <div class="about-in">
     <div class="about-imgs">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-sF4WLJ-KDkDm-T9sSmgakPIfLpUXzJBT11Lkqg-Wv9Z4bUyzoexew-AIf9HZbFV055umX1YBKc2PhgBMXdsbk1qpSnFkkNYjPUTnynaITq9IfqgvOKMdbcA9rlSxTydlRolTVU4Z9_OkMUhGTMoK1nCsZ81b3osD_uX_3jqO7KSqhFhjFZnPIk_QVQUN1cw9Xex6jJempyyhS3Qn_CSj80T1LATosYwSkNYNxcwX6XsMOb92TXHTjdSv17D8AAxcVx6-asJhgeSjlDP8KJeJWV_1i2aexjE4gp5CnECp8ArQDq1WkJNVmo347I6JtVjwaK_YpvSwWu9_ACUFgYDBbOMJB-p60kzrl1QmNQ5dW1lih20rCe_aM_9FofZSDGzyE9aj4pkUdXJ3_b1IBctcv7djQL7lYEG7ekdBvtjdpvBw&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-vwm7o__2H7z6352rsu86WoVh-SCU_295djPAbABZRIiC9Agd_bjq7fESnyM9ELp7jt7SeAFy_KAPD6t4RoOyvSB4bHjke4pSPAoUpg9OHtPx0oaipeh9lHfv2Ihtm1esUXGvNFawKNIj5D8wrR13sCJL2g8vrijgUbSyFc7UASJS3s4FMyeUbEFRdUghUu1fSJ_OoltgkjWqqYNGgm_IivxnNGGXjH2XmgqTy1Sp9mLKbd3ZZXxgdgLf_TSCT-WhR4B3QT9H6ULyHKy3t1a4xTf63CZaFTSsoYXllBPjz4xshJM3-CLUW3F-9XhYoGNnCMXACVCvlosT1SpXCdkpUZX3F3Qh4_oyNeKD5qDyg9n2paVNq0wWZhKBax3Mwy-Nogb7wVTsvZznXTSpV7Pt9BOjNww8DXhBpJzk5yNc0OV_o&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
-      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-uJv7iLvINfM3bctrlD_d1xvU54nG-GxphOOPiOi8MF_Zv7Dj4YeywWVGhIQs3-xYJzbyDwtpOTY_iOUs92DyQJB7XbcrS_HLxTix3M1kP7zv3zqbPBJrFslWQncSOXR_uLhqnu3km1fzsPQwWW0gayP7Ng5vfEIfcQ31yzX3_V1vss8HiWYGriWNrZVRk8RDTOiYlmiMAyTDeFNu9DIDp7ZYRZbpuvFfp_idqK1I431YBxt4cuxsyHgbStf6Y4ZpYoy-AaZUgAUxtbQd9i7fcukLbY2dI59Egm_shTgF1CAe3TRSZSpNUfZikypJer-7ikuX5bK1_f1GbIvondYqTm33gdFgNGMiNjT9vii6ejOz5_d3yZwAOYw-6GWKUXxnF5kIq9I7xYaTqL3b8Xmy-u3uu9xfLmMzhg6dhWoIv2Uz_b&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-v5pOn48PUQl-C1akBVHfAITkf6VBh3QH6qGRYVoa4d3GFrDaGSZnLdjI4XuNNmhLVL8itrlnv_6cdLvEUuS1TkMzXY-jan-jZYIL4RSGH0x_U7D4gmf7knhZznuShuPSVKLCWuwnEoFNFgCI5hmssdF7yxsgvGZTRmTOInw6vMBhMlVM58Q9K8oxjlbMB6GHVVXsppDLBbqWjzP-kA2zFa3wZLz_8wOlDDwsdGDM9-RCoFsVbzDIyO-JPlSkrVfzyVYnC6HncVRfDzKcUsgkpRPM7AXF0klMMR0BP9hn36xBYpFy7I9XKriVq5xI2nj9qHemnmCNeYqENNV1OixMMcCDfSsA3qHnsKX0Zq1W5oqJVcw9DnZIbluzzexM5j0bJ4-F6bQcjYRDv4eWuTqt8678Ho47ESniqr8ZJdU2YtrA&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Salone" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-vWLmyGiwLPRImk3rae9LjwUy3wMxa8XXtb-2a8jqEgQkLzANKKb7eP51FB-TuRjmpNTyAR5JDVKJghRMLUqTV7xa9TJ97lAzfsYUNIGvSydTJwGpzqzuZF8oghNCCE4gdF6KsQeMelX7ug1OJInGQ7R-7psHefmfkn5vJEY6gyq2JGekhTyMKDQJpyIBvIP6A2wAg3tdQCihF_KDo41XjCW2QPmXftAoz-JZK_DEACPqv2HVyDXUk85UzDQ9KWqiVyR6FIZJ90Zc72Oi7UQuhON5TSR9lhg246uV6kKhmylxG1HZacoNtfaAwCFC_yG6zCsiq7D4Ofcgx48bWsH8vfZH736xgPb5E8fpgMW-kjo3DYYRzulJNCISSorHwtcUT9eksab01qKm0JPsWiuzqV4twGtSLk14YarNPao3m_GUU&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Team" loading="lazy">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=600&photoreference=Ab43m-syUm4EONz-iZC_fUWry4P0zYl3elUm3d0cBrx2u0CvUfnUwGT9DaIV6JbvB3PJqV7rtBKvnlsiYFtcMK7br3d3q47qd-7J6bl4FmamxDnyWcjhfPM-hMP5MPG7oqX0p1S44L7q-2Y3Y9XnqDKCvhy0a1obHocuAGQbziI4kakuIoo6cWTNCIpXE_2nrQYDUKdUGUbwOz_5C-ibaDi0ejplG-NIQ-3DgsrLveQtDDOs_zpizsFB1og66gFtfl1qYmvR3s74vhtDuIXwlApROuCQDAI8CvN6toa-Ywx2C2zHRpjba_n_4YmV9Risg4qQdqdoigSE6vekBB1gkWJpqUo8_TsPVGvCsUfiSsFvxT2g1T-SVkuc5JkvqcMOl0Rtvhb8nw03KKK1xgpBIVb4xPtyZF1iIV4Vyb_UAVqnC20I4hOt&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="Lavoro" loading="lazy">
     </div>
     <div class="about-t">
       <h2>Chi Siamo</h2>
@@ -131,16 +148,63 @@ footer a{color:#888;cursor:pointer}
     </div>
   </div>
 </section>
-<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-vwm7o__2H7z6352rsu86WoVh-SCU_295djPAbABZRIiC9Agd_bjq7fESnyM9ELp7jt7SeAFy_KAPD6t4RoOyvSB4bHjke4pSPAoUpg9OHtPx0oaipeh9lHfv2Ihtm1esUXGvNFawKNIj5D8wrR13sCJL2g8vrijgUbSyFc7UASJS3s4FMyeUbEFRdUghUu1fSJ_OoltgkjWqqYNGgm_IivxnNGGXjH2XmgqTy1Sp9mLKbd3ZZXxgdgLf_TSCT-WhR4B3QT9H6ULyHKy3t1a4xTf63CZaFTSsoYXllBPjz4xshJM3-CLUW3F-9XhYoGNnCMXACVCvlosT1SpXCdkpUZX3F3Qh4_oyNeKD5qDyg9n2paVNq0wWZhKBax3Mwy-Nogb7wVTsvZznXTSpV7Pt9BOjNww8DXhBpJzk5yNc0OV_o&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-uJv7iLvINfM3bctrlD_d1xvU54nG-GxphOOPiOi8MF_Zv7Dj4YeywWVGhIQs3-xYJzbyDwtpOTY_iOUs92DyQJB7XbcrS_HLxTix3M1kP7zv3zqbPBJrFslWQncSOXR_uLhqnu3km1fzsPQwWW0gayP7Ng5vfEIfcQ31yzX3_V1vss8HiWYGriWNrZVRk8RDTOiYlmiMAyTDeFNu9DIDp7ZYRZbpuvFfp_idqK1I431YBxt4cuxsyHgbStf6Y4ZpYoy-AaZUgAUxtbQd9i7fcukLbY2dI59Egm_shTgF1CAe3TRSZSpNUfZikypJer-7ikuX5bK1_f1GbIvondYqTm33gdFgNGMiNjT9vii6ejOz5_d3yZwAOYw-6GWKUXxnF5kIq9I7xYaTqL3b8Xmy-u3uu9xfLmMzhg6dhWoIv2Uz_b&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-srRcwJrITklNahr_umZ8ryXVHzskrrQf8h3TGgCzo3AWJOU1wzyJJGgJK-gJb29LdhuCwfx2hElqSOCU-okF7GC73ayfyrza_vHRQcTV5G6EoLMZGzofiXLGMTzSgNGtV5sIeoe3axaZQjJrBhjI7WRV0v4qpkU7aTlwLZ5lPC2WlxazkwRyMCOMw3tv8BEM4fORnrOp-BlIBlf0Lu-Cwr4JVaqSOd7XG1FeW_YChmSJtNE-GAAbKkpv7v_dkfsYms6JWTyCI8hVuQCeVEfPnA0jUqv8jtRcHzHnCcshww6TKkC6OEIo_6A-FX9wbGUipKGI15KAo0JUJrQTCeCYbDw595rwwrdlp7mpJaQzSPoCMV19wc8kMY0GI5k5GEdispsg0c-CGRSMdA7N0KLfMCUF2SONO5aiQ-UYMFk1U4sNEp&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-sCEw5cccl22lXxrVbJkDtep5DNoUSVu8KNRgxFn98uSzd2AKJX10NsFmCaWdt34_wjm15w2FdU-fSov1lfZtTyR8ppl65Gvv6x8RmnZkYZcwQwqueFqLWT659JFzLlpoOham518SFn7SCJ_gA6FjNd1u-Y8XkX23o25rFNd8i4VxKlfswgHfUkGN1pOlohimnVOrBtV7PrE5ASmQcZp9aUbCfuTKejKhqkvPlnH4hDvLiuqZNRsrhlMvenxJSi7we7ctGCuq2YYbLaO3pHBTP2PEYi7O3J8RIRp8iLf1p4vwOv_LyWYHaaHZ5O4koNqUkGiS7cEbZe9E4dtMW7sP9Trw1WDzQ7TsqTIVS1YOr55kTfAdbDSFLBQeklL-ljGIK9B0f0xa0TpTD84K45w_G-R1eRpRuQypEKq2NgqOyDb2L2&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
-<section class="testi">
-  <h2 class="sec-t">Cosa Dicono di Noi</h2>
-  <p class="sec-s">Recensioni reali da Google Maps</p>
-  <div class="tg"><div class="tc"><div class="stars">★★★★★</div><p>"Negozio in centro a Bologna con prezzi onesti! Una rarità ultimamente! La proprietaria è stata molto gentile e comprensiva sin dalla chiamata per prenotare e anche durante il taglio. Ho la cute sensibile e fatta presente questa necessità è stata molto delicata! Mi sento di consig"</p><div class="name">— Alessia Mil</div></div>
-<div class="tc"><div class="stars">★★★★★</div><p>"Lucia è una professionista che capisce cosa un cliente vuole e lo realizza in maniera eccellente. Accogliente e rapida, la sua compagnia fa volare il tempo. Fortemente raccomandato!"</p><div class="name">— Loredana Lombardi</div></div>
-<div class="tc"><div class="stars">★★★★★</div><p>"Ambiente molto accogliente, Lucia è super disponibile e professionale!
-Prezzi ottimi e piega perfetta!"</p><div class="name">— Carlotta Viciani</div></div>
+<div class="gallery"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-vWLmyGiwLPRImk3rae9LjwUy3wMxa8XXtb-2a8jqEgQkLzANKKb7eP51FB-TuRjmpNTyAR5JDVKJghRMLUqTV7xa9TJ97lAzfsYUNIGvSydTJwGpzqzuZF8oghNCCE4gdF6KsQeMelX7ug1OJInGQ7R-7psHefmfkn5vJEY6gyq2JGekhTyMKDQJpyIBvIP6A2wAg3tdQCihF_KDo41XjCW2QPmXftAoz-JZK_DEACPqv2HVyDXUk85UzDQ9KWqiVyR6FIZJ90Zc72Oi7UQuhON5TSR9lhg246uV6kKhmylxG1HZacoNtfaAwCFC_yG6zCsiq7D4Ofcgx48bWsH8vfZH736xgPb5E8fpgMW-kjo3DYYRzulJNCISSorHwtcUT9eksab01qKm0JPsWiuzqV4twGtSLk14YarNPao3m_GUU&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-syUm4EONz-iZC_fUWry4P0zYl3elUm3d0cBrx2u0CvUfnUwGT9DaIV6JbvB3PJqV7rtBKvnlsiYFtcMK7br3d3q47qd-7J6bl4FmamxDnyWcjhfPM-hMP5MPG7oqX0p1S44L7q-2Y3Y9XnqDKCvhy0a1obHocuAGQbziI4kakuIoo6cWTNCIpXE_2nrQYDUKdUGUbwOz_5C-ibaDi0ejplG-NIQ-3DgsrLveQtDDOs_zpizsFB1og66gFtfl1qYmvR3s74vhtDuIXwlApROuCQDAI8CvN6toa-Ywx2C2zHRpjba_n_4YmV9Risg4qQdqdoigSE6vekBB1gkWJpqUo8_TsPVGvCsUfiSsFvxT2g1T-SVkuc5JkvqcMOl0Rtvhb8nw03KKK1xgpBIVb4xPtyZF1iIV4Vyb_UAVqnC20I4hOt&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-vo1WhgdcWXfiXczTjw0PoZ7piPQpGmH0H_GTi4qKspz-cBDWsZsepHwKC-qvaGY7amrhKhoknT2c6wIib41amY-scd20vbNcvRCiO8Jvyjce7DetAb9xqr76oSnEf1ngF5H0hUyv79dRyvzd-AqXzItYiV8RBL0vcRoFuG9cKQn2FZCr1wB2fi3uXY1_-LTx-nC7mUb8H9X1_xOFV3VYGPxK9jawIYjsPWv1wt9h7NgCC-zLSmO6eOxEIVmcZ69qbbw_X2HdMw-jMTuTkT6i2yKQsvjeraqQrAOwOwB4LU2uPShuEIPcScBf0sjGfwBjcMi8DwWO7TMdTAGZeUTZCtHLtVLBo0yVAI6yZSr8s8evdzYGpUjnq11GA8XFi2vjR-xeQUH0GHKsgnRec_AniCfIeZzkC5W01I7qGxYPrk07pp&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"><img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=Ab43m-tlwsMQcrTcNG-sZ3hVNPnbSpXZ5EQArAh7anj8eRGB7xXtZ9RBIpIT6Du5RqSunf69FV6IWh_ezEQhPHG7UwLze396EiFBRQB_17dOuLCiU14DvFH2g2VYpQEw-c6xMFjURsTQDVkietf0WVegkTraYoMJHjRHz27YVVk_wbTIAUyfSvwhBGTn6Kz3u30_hQOHj6-mB5VpUleyXghdQpxi_kcLCYSU9yX6okvk4B1-Azp9aPOZZaH_P502aJO9Z8YbtJJUO5qGoTnAfkKofuxH434ZAaC0DYkYilp5PmmQafHsDeDUcm5Y2sMAsav46j6DffYvMe5q17c3W_wRmOQaTmaF274Ot95bgj6eUQxblNiPLUMl94eayNnVCN2OkNaXZCE1pkytwFDij-jiQN2C8ZeOoRcK599vYL6yXJpJliFq&key=AIzaSyCYXbAb5oATfgJRzDY7v7_wNhQ6F7PltAM" alt="" loading="lazy"></div>
+<section class="recensioni">
+  <div class="rec-inner">
+    <div class="rec-top">
+      <div class="rec-score">
+        <div class="big-num">4.6</div>
+        <div class="big-stars">★★★★☆</div>
+        <div class="rec-count">36 recensioni Google</div>
+      </div>
+      <div class="rec-divider"></div>
+      <div class="rec-title"><h2>Cosa dicono<br>i nostri clienti</h2></div>
+    </div>
+    <div class="rec-track" id="rec-track"><div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXearVyfFgHT9xuAtNyQsS7fZWLp9xXFGm3pFQLCXKxznuAqJ4=s128-c0x00000000-cc-rp-mo-ba5" alt="AM" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Alessia Mil</div><div class="rev-when">1 anno fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Negozio in centro a Bologna con prezzi onesti! Una rarità ultimamente! La proprietaria è stata molto gentile e comprensiva sin dalla chiamata per prenotare e anche durante il taglio. Ho la cute sensibile e fatta presente questa necessità è stata molto delicata! Mi sento di consigliarla molto!"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
 </div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjXY7m-_sQ1NVrtD7YMWfzjOuWapl0fW7AP9shbhTxMk7QdOKBs=s128-c0x00000000-cc-rp-mo" alt="LL" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Loredana Lombardi</div><div class="rev-when">1 anno fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Lucia è una professionista che capisce cosa un cliente vuole e lo realizza in maniera eccellente. Accogliente e rapida, la sua compagnia fa volare il tempo. Fortemente raccomandato!"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a/ACg8ocJ-TwRLmoiJZDLOrgnkU3SVYZYnsqxGs0tT5bla0g8lsw8zyw=s128-c0x00000000-cc-rp-mo" alt="CV" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Carlotta Viciani</div><div class="rev-when">1 anno fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Ambiente molto accogliente, Lucia è super disponibile e professionale!
+Prezzi ottimi e piega perfetta!"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a-/ALV-UjV6rXzOxvYB23VFg3Fkd5w-6TfeRY2pnS7cTtN3NzIXtZEX6jqw7w=s128-c0x00000000-cc-rp-mo" alt="MM" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Mario Melega</div><div class="rev-when">4 anni fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Sono 19 anni che mia moglie va da Lucia a farsi i capelli e si è sempre trovata bene. La prima volta è stato per il matrimonio. Consiglio a tutti &quot;Il bello delle donne&quot; qui troverete professionalità, accoglienza e gentilezza  Brava Lucia!"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+<div class="rev-card">
+  <div class="rev-header"><img src="https://lh3.googleusercontent.com/a/ACg8ocJWS_QbBOnyy6LevMgMLj_6IEZI4LZL4QpJcZsX0u_GgwGMIw=s128-c0x00000000-cc-rp-mo" alt="SK" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0"><div class="rev-meta"><div class="rev-name">Shkurtesa Kosari</div><div class="rev-when">2 anni fa</div></div></div>
+  <div class="rev-stars">★★★★★</div>
+  <p class="rev-text">"Titolare super professionale e competente, sono entrata dentro con un po di dubbi date esperienze passate in altri posti, ma sono uscita con un sorriso a 32 denti, con un taglio e una piega esattamente come le ho raccontato di volere e super super soddisfatta. Non vedo l’ora di tornarci, grazie mill"</p>
+  <div class="rev-g"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+</div>
+</div>
+    <div class="rec-nav">
+      <button onclick="slide(-1)">←</button>
+      <button onclick="slide(1)">→</button>
+    </div>
+  </div>
 </section>
+<script>
+var cards=document.querySelectorAll('.rev-card'),idx=0,pp=window.innerWidth<700?1:2;
+function show(){cards.forEach(function(c,i){c.style.display=(i>=idx&&i<idx+pp)?'block':'none'})}
+function slide(d){idx=Math.max(0,Math.min(idx+d,cards.length-pp));show()}
+show();
+window.addEventListener('resize',function(){pp=window.innerWidth<700?1:2;show()});
+</script>
 <section class="orari">
   <h2 class="sec-t">Orari di Apertura</h2>
   <table>
@@ -156,11 +220,11 @@ Prezzi ottimi e piega perfetta!"</p><div class="name">— Carlotta Viciani</div>
 <section class="faq">
   <div class="faq-in">
     <h2 class="sec-t">Domande Frequenti</h2>
-    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare per garantire la disponibilità. Accettiamo anche clienti senza appuntamento quando possibile.</p></details>
-    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede in media 2-3 ore. Per meches o balayage, prevedere 3-4 ore.</p></details>
-    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo sia colorazioni tradizionali che alternative senza ammoniaca per capelli sensibili.</p></details>
-    <details><summary>Fate acconciature per matrimoni?</summary><p>Assolutamente sì! Offriamo un servizio completo per sposa con prova acconciatura inclusa.</p></details>
-    <details><summary>Quali metodi di pagamento accettate?</summary><p>Accettiamo contanti, carte di credito/debito e pagamenti digitali (Apple Pay, Google Pay).</p></details>
+    <details><summary>Devo prenotare in anticipo?</summary><p>Consigliamo sempre di prenotare. Accettiamo anche senza appuntamento quando possibile.</p></details>
+    <details><summary>Quanto dura un trattamento colore?</summary><p>Un colore completo richiede 2-3 ore. Per meches o balayage, 3-4 ore.</p></details>
+    <details><summary>Usate prodotti senza ammoniaca?</summary><p>Sì, offriamo colorazioni tradizionali e alternative senza ammoniaca.</p></details>
+    <details><summary>Fate acconciature per matrimoni?</summary><p>Sì! Servizio completo per sposa con prova inclusa.</p></details>
+    <details><summary>Quali metodi di pagamento accettate?</summary><p>Contanti, carte e pagamenti digitali (Apple Pay, Google Pay).</p></details>
   </div>
 </section>
 <div id="map"></div>
@@ -172,8 +236,7 @@ L.marker([44.4935882,11.3483419]).addTo(map).bindPopup('<b>Il Bello Delle Donne 
 <section class="contatti">
   <h2>Contattaci</h2>
   <p style="margin-top:14px">Str. Maggiore, 20, 40125 Bologna</p>
-  <p><a href="tel:+39 051 273376">+39 051 273376</a></p>
-  <p style="margin-top:18px"><a href="https://wa.me/39051273376" target="_blank" style="background:var(--purple);color:#fff;padding:11px 26px;border-radius:2px;text-decoration:none;display:inline-block">Scrivici su WhatsApp</a></p>
+  <p><a href="tel:+39 051 273376" style="color:var(--purple)">+39 051 273376</a></p>
 </section>
 <footer>
   <p>© 2025 Il Bello Delle Donne Di Antonica Lucia · Str. Maggiore, 20, 40125 Bologna · <a onclick="document.getElementById('pm').classList.add('open')">Privacy Policy</a></p>
@@ -182,10 +245,13 @@ L.marker([44.4935882,11.3483419]).addTo(map).bindPopup('<b>Il Bello Delle Donne 
   <div class="modal-box">
     <button class="modal-close" onclick="document.getElementById('pm').classList.remove('open')">Chiudi</button>
     <h3>Privacy Policy</h3>
-    <p>Questo sito non raccoglie dati personali, non usa cookie di profilazione e non effettua tracking analytics.</p>
-    <p>Titolare: Il Bello Delle Donne Di Antonica Lucia, Str. Maggiore, 20, 40125 Bologna. Contatto: <a href="tel:+39 051 273376">+39 051 273376</a>.</p>
+    <p>Questo sito non raccoglie dati personali, non usa cookie di profilazione e non effettua tracking.</p>
+    <p>Titolare: Il Bello Delle Donne Di Antonica Lucia, Str. Maggiore, 20, 40125 Bologna. Contatto: +39 051 273376</p>
     <p>Ultimo aggiornamento: maggio 2025.</p>
   </div>
 </div>
-<a href="https://wa.me/39051273376" class="wa" target="_blank">&#x1F4AC;</a>
+<a href="tel:+39 051 273376" class="sticky-btn sticky-call" title="Chiama ora">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+  <span>Chiama</span>
+</a>
 </body></html>
